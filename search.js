@@ -65,7 +65,7 @@ async function download(q, { used, hits }) {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 async function show(q, limit = 20) {
-  const out = $("#out"); out.innerHTML = `<p class="hint">Searching.</p>`;
+  const out = $("#out"); out.innerHTML = `<p class="hint">Searching...</p>`;
   const found = await rank(q), { used, hits, missing } = found;
   const none = missing.length ? `<p>No passages found for: ${esc(missing.join(", "))}.</p>` : "";
   if (!used.length) { out.innerHTML = none ? none + `<p>Try other words, or browse the interviews.</p>` : `<p>Type a word or two to search.</p>`; return; }
