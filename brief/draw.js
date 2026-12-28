@@ -2,7 +2,8 @@
 // Everything is drawn from numbers and words, so the picture can always be saved as an image.
 export const W = 1080, H = 1350;
 const SERIF = '"Source Serif 4", Georgia, serif', SANS = '"Brief Sans", Arial, sans-serif';
-const INK = "#1c1c1a", GRAY = "#5d5f5c", RULE = "#d6d2c8", BAR = "#2e4a6b", PAPER = "#fbfaf6", BODY = "#333333", LABEL = "#3c3d3b";
+// The colours of the site's light theme (site.css), so a brief looks like it came from this site: paper, ink, the two grays, the hairline and the orange.
+const INK = "#0e0e0e", GRAY = "#5a5750", RULE = "#d4cfc2", BAR = "#f68212", PAPER = "#f7f5f1", BODY = "#3b3934", LABEL = "#3b3934";
 const FACES = ['400 20px "Source Serif 4"', 'italic 400 20px "Source Serif 4"', '700 20px "Source Serif 4"', '400 20px "Brief Sans"', 'italic 400 20px "Brief Sans"', '500 20px "Brief Sans"', '600 20px "Brief Sans"', '700 20px "Brief Sans"'];
 export async function fontsReady(sample = "") {
   if (!document.fonts) return;
