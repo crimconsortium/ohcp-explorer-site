@@ -1,0 +1,63 @@
+/* The research brief page. Colours and type come from site.css. The brief itself is drawn on a canvas in Source Serif 4 and Libre Franklin. */
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/LibreFranklin-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/LibreFranklin-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+@font-face{font-family:"Brief Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/LibreFranklin-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Brief Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/LibreFranklin-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/LibreFranklin-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/LibreFranklin-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/LibreFranklin-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/LibreFranklin-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/LibreFranklin-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Brief Sans";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/LibreFranklin-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+
+.lede{max-width:760px;margin:0 0 20px}.lede p{font:19px/1.55 var(--serif);color:var(--soft);margin:0 0 10px}.lede strong{color:var(--ink);font-weight:600}
+#bf{display:flex;gap:8px;max-width:760px}#bq{flex:1;min-width:0;font:17px/1.4 var(--sans);padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink)}#bq::placeholder{color:var(--faint)}
+#bf button{font:600 15px/1 var(--sans);padding:12px 18px;border-radius:10px;border:1px solid var(--orange);background:var(--orange);color:var(--on-orange);cursor:pointer;min-height:44px}#bf button:hover{filter:brightness(1.08)}
+#back{margin:6px 0 0;font-size:14px}#back a{display:inline-block;padding:10px 0}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px/1.2 var(--sans);padding:12px 18px;min-height:44px;border-radius:10px;border:1px solid var(--orange);background:transparent;color:var(--link);cursor:pointer;text-align:center}
+.btn:hover{background:var(--soft-tint)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--orange);color:var(--on-orange)}.btn.primary:hover{filter:brightness(1.08);background:var(--orange)}
+.btn:disabled{opacity:.6;cursor:progress}
+.link{font:inherit;font-size:14px;color:var(--link);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.link:hover{color:var(--link-hover)}
+.status{margin:16px 0 0;font-size:15px}.status.bad{background:var(--note);color:var(--note-ink);padding:10px 14px;border-radius:8px}
+.status strong{font-weight:600}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:40px;margin-top:36px;align-items:start}
+.preview{position:sticky;top:16px;order:2}
+.preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fbfaf6;box-shadow:0 6px 24px rgba(40,30,10,.10)}
+[data-theme="dark"] .preview img{box-shadow:none;border-color:var(--border)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}.actions .btn{flex:1 1 150px}
+.preview .hint{margin:0 0 18px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 28px;padding:18px 0 0;min-width:0}
+legend{font:600 20px/1.2 var(--serif);padding:0 12px 0 0;float:left;width:100%;margin-bottom:10px}legend+*{clear:both}
+.field{margin:0 0 16px}.field label,.field .label{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--ink)}
+.field.inline{display:flex;align-items:center;gap:10px}.field.inline label{margin:0}
+select,input:not([type]),input[type=text],textarea{width:100%;font:16px/1.45 var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical;display:block}select{appearance:auto}
+textarea[readonly]{background:var(--offset)}
+.hint{margin:0 0 12px}.field .hint{margin:6px 0 0}
+.warn{background:var(--note);color:var(--note-ink);padding:8px 12px;border-radius:8px;font-size:14px;margin:0 0 14px}.warn .link{color:inherit;padding:0;min-height:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--orange);flex:none}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,auto) auto;gap:10px;align-items:center;padding:5px 0}
+.rows .n{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}.rows .n small{display:block;font-weight:400;color:var(--soft);font-size:12px;line-height:1.1;white-space:nowrap}
+.rows label.out{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);min-height:44px;cursor:pointer;white-space:nowrap}.rows label.out input{width:18px;height:18px;accent-color:var(--orange)}
+.rows li.off input:not([type=checkbox]){text-decoration:line-through;color:var(--faint)}
+.rows li.small input:not([type=checkbox]){background:transparent}
+.row-tools{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin:2px 0 8px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;margin-top:6px}
+summary{font-weight:600;font-size:15px;padding:13px 0;cursor:pointer;min-height:44px}details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.mentions{list-style:none;margin:0;padding:0}.mentions li{padding:12px 0;border-bottom:1px solid var(--line)}.mentions li:last-child{border-bottom:0}
+.mentions .ex{font:15px/1.55 var(--serif);margin:0 0 4px}.mentions mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px;font-weight:600}
+.mentions .who{font-size:13px;color:var(--soft);margin:0 0 8px}.mentions .who a{color:inherit}
+.mentions .as{display:flex;gap:10px;align-items:center}.mentions .as label{font-size:13px;font-weight:600;white-space:nowrap}
+.mentions .tag{font-size:12px;background:var(--note);color:var(--note-ink);border-radius:999px;padding:2px 8px;margin-left:6px}
+.finding{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;margin:0 0 8px}.finding input{font-weight:600}
+.how{margin-top:48px;max-width:760px}.how li{margin:0 0 8px}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}.preview{position:static;order:-1;max-width:440px;margin:0 auto;width:100%}}
+@media(max-width:480px){.rows li{gap:8px}.rows label.out span{font-size:13px}}
+
+/* links inside running text get a taller area to tap */
+.who a{display:inline-block;padding:12px 0;margin:-12px 0}
