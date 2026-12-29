@@ -22,7 +22,6 @@ a{color:var(--link);text-underline-offset:2px}a:hover{color:var(--link-hover)}:f
 header{background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1040px;margin:auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
 .name{flex:1 1 220px;font:600 19px/1.2 var(--serif);color:var(--ink);text-decoration:none;padding:14px 0}.name:hover{color:var(--ink)}
-.beta{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--on-orange);background:var(--orange);border-radius:999px;padding:4px 7px;vertical-align:3px;margin-left:6px}
 nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:14px 8px;font-size:15px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 nav a[aria-current]{color:var(--ink);border-color:var(--orange);font-weight:600}nav a:hover{color:var(--ink)}
 .theme{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--soft);cursor:pointer}
@@ -36,7 +35,7 @@ h1,h2,h3{font-family:var(--serif);line-height:1.2}h1{font-size:clamp(28px,4vw,40
 /* Text runs to the page's right margin; only the page itself has a maximum width. */
 .meta,.hint,.crumbs{color:var(--soft);font-size:14px}
 .hero h1{font-size:clamp(32px,5.5vw,54px);font-weight:600;letter-spacing:-.01em;margin-bottom:20px}.hero p{font:19px/1.55 var(--serif);color:var(--soft)}.hero p a{color:inherit}
-.betabox{border-left:4px solid var(--orange);background:var(--soft-tint);padding:4px 20px;margin:28px 0 32px;border-radius:0 10px 10px 0}
+.hero{margin-bottom:28px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:600}
 .list{list-style:none;padding:0;columns:2 280px;column-gap:40px}.list li{padding:6px 0;break-inside:avoid}
 .recording{margin-top:12px}.turn{padding:18px 0;border-bottom:1px solid var(--line)}.turn h3{scroll-margin-top:16px}.turn:has(h3:target),.turn:target{background:var(--target);box-shadow:0 0 0 12px var(--target)}
