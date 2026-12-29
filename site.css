@@ -18,6 +18,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);background:var(--bg)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);color:var(--ink);padding:8px;z-index:9}
 a{color:var(--link);text-underline-offset:2px}a:hover{color:var(--link-hover)}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.strip{background:var(--tint);border-bottom:2px solid var(--orange);font-size:15px;line-height:1.45}.strip p{max-width:1040px;margin:auto;padding:9px 24px}
 header{background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1040px;margin:auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
 .name{flex:1 1 220px;font:600 19px/1.2 var(--serif);color:var(--ink);text-decoration:none;padding:14px 0}.name:hover{color:var(--ink)}
@@ -43,7 +44,7 @@ h1,h2,h3{font-family:var(--serif);line-height:1.2}h1{font-size:clamp(28px,4vw,40
 .role{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
 .turn .tools{font:13px/1.4 var(--sans);margin:8px 0 0}.turn .tools a{color:var(--soft)}.turn .tools a:hover{color:var(--link)}
 .held p{font:italic 15px/1.5 var(--sans);color:var(--soft)}.note{font:14px/1.4 var(--sans)!important;background:var(--note);color:var(--note-ink);padding:6px 10px;border-radius:6px;display:inline-block}
-@media(max-width:600px){.name{order:1}.theme{order:2}nav{order:3;flex-basis:100%;margin-left:-6px}.bar,main,footer{padding-left:16px;padding-right:16px}main{padding-top:28px}.hero p{font-size:17px}nav{flex-wrap:wrap}nav a{padding:8px 6px;font-size:14px}}
+@media(max-width:600px){.name{order:1}.theme{order:2}nav{order:3;flex-basis:100%;margin-left:-6px}.bar,.strip p,main,footer{padding-left:16px;padding-right:16px}main{padding-top:28px}.hero p{font-size:17px}nav{flex-wrap:wrap}nav a{padding:8px 6px;font-size:14px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #sf{display:flex;gap:8px;margin-top:8px}#q{flex:1;min-width:0;font:17px/1.4 var(--sans);padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink)}#q::placeholder{color:var(--faint)}
 #sf button,#more,.save{font:600 15px/1 var(--sans);padding:12px 18px;border-radius:10px;border:1px solid var(--orange);background:var(--orange);color:var(--on-orange);cursor:pointer;min-height:44px}
