@@ -1,0 +1,19 @@
+/* OHCP Explorer: load after site.css (and after brief.css on the brief page). Screen only; the drawn brief keeps its own colours. */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  --bg: var(--ohcp-paper); --card: var(--ohcp-paper); --offset: var(--ohcp-paper-2); --line: var(--ohcp-rule); --border: var(--ohcp-rule-strong);
+  --ink: var(--ohcp-ink); --soft: var(--ohcp-ink-2); --faint: var(--ohcp-ink-3);
+  --orange: var(--ohcp-ink); --on-orange: var(--ohcp-paper); --link: var(--ohcp-ink); --link-hover: var(--ohcp-ink); --tint: var(--ohcp-paper-2); --soft-tint: var(--ohcp-paper-2);
+  --mark: var(--ohcp-highlight); --target: var(--ohcp-highlight); --note: var(--ohcp-paper-2); --note-ink: var(--ohcp-ink);
+  --serif: var(--ohcp-serif); --sans: var(--ohcp-sans);
+}
+.bar, main, body > footer { max-width: none; padding-left: var(--ohcp-gutter); padding-right: var(--ohcp-gutter); }
+.name { font-style: italic; font-weight: 400; font-size: var(--ohcp-text-lg); }
+nav[aria-label="Main"] { gap: 0 1.5rem; }
+nav[aria-label="Main"] a { padding: 0.75rem 0; font-size: var(--ohcp-text-xs); font-weight: 600; letter-spacing: var(--ohcp-caps); text-transform: uppercase; border-bottom-width: 2px; }
+h1, .hero h1 { font-size: var(--ohcp-text-2xl); } h2 { font-size: var(--ohcp-text-xl); }
+.keys a, .pick select, .theme, .note, #q, #bq, #sf button, #bf button, #more, .save, .mk, .btn, select, input, textarea, .check, .warn, .status.bad, details, .mentions .tag, .preview img { border-radius: var(--ohcp-radius); }
+#sf button:hover, #bf button:hover, .btn.primary:hover { filter: none; background: var(--ohcp-ink-2); }
+.lede, #bf, .how { max-width: none; }
+:focus-visible { outline: 3px solid var(--ohcp-ink); border-radius: var(--ohcp-radius); }
+@media (max-width: 600px) { nav[aria-label="Main"] { margin-left: 0; } }
+.strip p { max-width: none; padding-left: var(--ohcp-gutter); padding-right: var(--ohcp-gutter); }
