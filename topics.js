@@ -3,12 +3,12 @@ const $ = s => document.querySelector(s), box = $("#pick"), pick = $("#subject")
 const all = await (await fetch(new URL("topics.json", import.meta.url), { cache: "no-cache" })).json();
 function show() {
   const a = new URLSearchParams(location.search), subject = a.get("subject") || "", keyword = a.get("keyword") || "";
-  pick.value = subject; let n = 0;
+  pick.value = subject; const found = new Set();      // a joint interview has a line for each person but is one interview
   document.querySelectorAll("li[data-slug]").forEach(li => {
     const t = all[li.dataset.slug] || { subjects: [], keywords: [] };
-    li.hidden = !((!subject || t.subjects.includes(subject)) && (!keyword || t.keywords.includes(keyword))); n += !li.hidden;
+    li.hidden = !((!subject || t.subjects.includes(subject)) && (!keyword || t.keywords.includes(keyword))); if (!li.hidden) found.add(li.dataset.slug);
   });
-  said.replaceChildren();
+  const n = found.size; said.replaceChildren();
   if (!subject && !keyword) return;
   const many = n === 1 ? "1 interview" : `${n} interviews`, back = document.createElement("a");
   back.href = "./"; back.textContent = "Show every interview";
