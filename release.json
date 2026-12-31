@@ -1,5 +1,5 @@
 {
- "source_commit": "0c82f21de1c23c791236aaa578d6ba2e84a256e2",
+ "source_commit": "4fa517252244a3d99ab709d5e9499bdd8dc1e1f0",
  "release_filter": {
   "status": "approved",
   "approved_by": "Scott Jacques",
@@ -8,5 +8,5 @@
  "published": 14396,
  "with_note": 176,
  "held_back": 0,
- "built": "2026-12-30"
+ "built": "2026-12-31"
 }
